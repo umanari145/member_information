@@ -19,7 +19,7 @@ namespace WinFormsApp2.modCommon
             public const string RangeAge = "年齢は1〜150の範囲で入力してください。";
             public const string RequiredGender = "性別を選択してください。";
             public const string OptionalRequiredMemberId = "会員IDは数値で入力してください。";
-
+            public const string LockFailed = "参照のみで開いているため、保存できません。";
         }
 
         public static class DBError
