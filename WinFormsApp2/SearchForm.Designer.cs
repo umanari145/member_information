@@ -47,6 +47,8 @@
             all_check = new Button();
             all_uncheck = new Button();
             delete = new Button();
+            button1 = new Button();
+            button2 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)age_from).BeginInit();
             ((System.ComponentModel.ISupportInitialize)age_to).BeginInit();
@@ -225,11 +227,32 @@
             delete.UseVisualStyleBackColor = true;
             delete.Click += DeleteClick;
             // 
+            // button1
+            // 
+            button1.Location = new Point(427, 504);
+            button1.Name = "button1";
+            button1.Size = new Size(8, 8);
+            button1.TabIndex = 18;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(766, 555);
+            button2.Name = "button2";
+            button2.Size = new Size(128, 29);
+            button2.TabIndex = 19;
+            button2.Text = "外部ツール起動";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += OtherProgramStart;
+            // 
             // SearchForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(915, 622);
+            Controls.Add(button2);
+            Controls.Add(button1);
             Controls.Add(delete);
             Controls.Add(all_uncheck);
             Controls.Add(all_check);
@@ -279,5 +302,7 @@
         private Button all_check;
         private Button all_uncheck;
         private Button delete;
+        private Button button1;
+        private Button button2;
     }
 }

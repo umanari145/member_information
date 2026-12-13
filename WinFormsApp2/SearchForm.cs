@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using WinFormsApp2.Factory;
 using WinFormsApp2.File;
 using WinFormsApp2.Request;
@@ -233,6 +234,32 @@ namespace WinFormsApp2
                 }
             }
             return ids;
+        }
+
+        private void OtherProgramStart(object sender, EventArgs e)
+        {
+            // 自分のexeと同じフォルダにある SubApp.exe を起動する例
+            var exePath = Path.Combine(AppContext.BaseDirectory, "SubApp.exe");
+
+            if (!System.IO.File.Exists(exePath))
+            {
+                MessageBox.Show($"見つかりません: {exePath}");
+                return;
+            }
+
+            try
+            {
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = exePath,
+                    WorkingDirectory = Path.GetDirectoryName(exePath),
+                    UseShellExecute = true   // .NET Core/.NET 5以降は明示しておくと安全
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("起動に失敗しました: " + ex.Message);
+            }
         }
     }
 }
